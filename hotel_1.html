@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Jude SS- Katende Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #3a5a40;
+            --secondary: #588157;
+            --accent: #a3b18a;
+            --light: #dad7cd;
+            --dark: #344e41;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin-top: 15px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.97);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .header-scroll {
+            background-color: rgba(255, 255, 255, 0.97);
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('full aerial.JPG');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .features {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        /* Rooms Section */
+        .rooms {
+            background-color: var(--white);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .room-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .room-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .room-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .room-card:hover .room-img img {
+            transform: scale(1.1);
+        }
+
+        .room-info {
+            padding: 20px;
+        }
+
+        .room-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .room-info p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .room-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .room-price .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .room-price .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #666;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light);
+        }
+
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-slider {
+            position: relative;
+            margin-top: 50px;
+        }
+
+        .testimonial {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 0 20px;
+        }
+
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+        }
+
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .testimonial-rating {
+            color: #ffc107;
+            margin: 10px 0;
+        }
+
+        .slick-dots {
+            bottom: -40px;
+        }
+
+        .slick-dots li button:before {
+            color: var(--primary);
+        }
+
+        .slick-dots li.slick-active button:before {
+            color: var(--secondary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--white);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .info-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .info-box i {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 20px;
+        }
+
+        .info-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .contact-form {
+            flex: 1;
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+
+            .room-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <!-- inserted an image here-->
+                <img src="ST_JUDE_BADGE.png" alt="" height="90px" width="80px">
+                <a href="#" class="logo" data-page="home"><!--<<i class="fas fa-hotel">--></i>St. Jude Secondary School - Katende</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="rooms">Academics</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="#" class="btn btn-primary">Apply Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Empowering students for a brighter future.</h1>
+                    <p>The unmatched level of education from an institution that is fully committed to see a student achieve both in class and outside environment.</p>
+                    <div class="hero-btns">
+                        <a href="#" class="btn btn-primary" data-page="rooms">Explore school</a>
+                        <a href="#" class="btn btn-outline">Special Offers</a>
+                    </div>
+                </div>
+                <a href="#about" class="scroll-down">
+                    <i class="fas fa-chevron-down fa-2x"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2 class="section-title text-center">Our Story</h2>
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="students.jpg" alt="Hotel Lobby">
+                    </div>
+                    <div class="about-text">
+                        <h3>Centre of personal Developmet</h3>
+                        <p>Founded in 2005, St. Jude's Secondary School - Katende has been a beacon of quality education for over fifteen years. What began as a small educaton institution has blossomed into a premier destination for seeking quality education away from the bustling city.</p>
+                        <p>Our philosophy is simple: every student deserves a personalized experience that exceeds expectations. From our attentive staff to our thoughtfully designed spaces, we've created an environment where you can truly unwind.</p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-church"></i>
+                                <div>
+                                    <h4>Faith</h4>
+                                    <p>Always putting God first</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-school"></i>
+                                <div>
+                                    <h4>Current infrastructure</h4>
+                                    <p>With panoramic sorrounding views</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-school"></i>
+                                <div>
+                                    <h4>Educaton Services</h4>
+                                    <p>Exponentially accelerating students' growth</p>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-book"></i>
+                                <div>
+                                    <h4>Experinces caring staff</h4>
+                                    <p>Able to fulfill their duties deligently</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooms Section -->
+        <section class="rooms" id="rooms">
+            <div class="container">
+                <h2 class="section-title text-center">Our Facilities</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 30px;">All our facilities were designed to be comfortable and spacious for a student to feel comfortable.</p>
+                <div class="rooms-grid">
+                    <div class="room-card">
+                        <div class="room-img">
+                            <img src="modern lab.jpg" alt="Deluxe Room">
+                        </div>
+                        <div class="room-info">
+                            <h3>Computer Room</h3>
+                            <p>Our spacious computer room caters for students technological advancement and skilling.</p>
+                            <ul style="margin-bottom: 15px;">
+                                <li><i class="fas fa-wifi"></i> Free high-speed WiFi</li>
+                                <li><i class="fas fa-tv"></i> Latest machines available</li>
+                                <li><i class="fas fa-tv"></i> Latest software used</li>
+                            </ul>
+                            <div class="room-price">
+                                <!--i deleted the prices and comments here-->
+                                <div class="price"><span></span></div>
+                                <a href="#" class="btn btn-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="room-card">
+                        <div class="room-img">
+                            <img src="five.jpg" alt="Executive Suite">
+                        </div>
+                        <div class="room-info">
+                            <h3>Science Laboratory</h3>
+                            <p>The school highly values sciences with a modern well equipped science laboratory catering for all subjects that use the space.</p>
+                            <ul style="margin-bottom: 15px;">
+                                <li><i class="fas fa-wifi"></i> Spaciuos enough for students</li>
+                                <li><i class="fas fa-tv"></i> Hands-on done by students</li>
+                                <li><i class="fas fa-tv"></i> Used by all students</li>
+                            </ul>
+                            <div class="room-price">
+                                <!--i deleted the prices and comments here-->
+                                <div class="price"><span></span></div>
+                                <a href="#" class="btn btn-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="room-card">
+                        <div class="room-img">
+                            <img src="Free Office Logo Mockup.png" alt="Presidential Suite">
+                        </div>
+                        <div class="room-info">
+                            <h3>Excellent classrooms</h3>
+                            <p>We also ensure classes are excellent places for students to study and interact with others and the teacher with ease.</p>
+                            <ul style="margin-bottom: 15px;">
+                                <li><i class="fas fa-wifi"></i> Spacious for students</li>
+                                <li><i class="fas fa-tv"></i> Comforatable furniture</li>
+                                <li><i class="fas fa-tv"></i> Clean all the time</li>
+                            </ul>
+                            <div class="room-price">
+                                <!--i deleted the prices and comments here-->
+                                <div class="price"><span></span></div>
+                                <a href="#" class="btn btn-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="section-title text-center">Customer Experiences</h2>
+                <div class="testimonials-container">
+                    <div class="testimonial-slider" id="testimonialSlider">
+                        <div class="testimonial">
+                            <div class="testimonial-img">
+                                <img src="photo243.jpeg" alt="Sarah Mbabazi">
+                            </div>
+                            <p class="testimonial-text">"The attention to detail at St. Jude’s Secondary School - Katende is unparalleled. From the moment we arrived, every staff member went above and beyond to make our coming honored. The serene and calm environment was breathtaking."</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-author">Sarah Mbabazi (Parent to student)</p>
+                        </div>
+                        <div class="testimonial">
+                            <div class="testimonial-img">
+                                <img src="Toronto Headshot Photography for Lawyers.jpeg" alt="Michael Chen">
+                            </div>
+                            <p class="testimonial-text">"As a student, I appreciate schools that understand the needs of students when in school. The environment is much friendly and teachers were always available when we needed them."</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-author">Michael Ssajjabi (Former student)</p>
+                        </div>
+                        <div class="testimonial">
+                            <div class="testimonial-img">
+                                <img src="Model_333.jpg" alt="Emma Rodriguez">
+                            </div>
+                            <p class="testimonial-text">"Our family has stayed at St. Jude SS- Katende every summer for the past five years. It's become our home away from home. The kids love the pool, and we love the spa services and exquisite dining options."</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="testimonial-author">Hannah Namubiru</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section style="background-color: var(--primary); color: var(--white); padding: 60px 0; text-align: center;">
+            <div class="container">
+                <h2 style="font-size: 2rem; margin-bottom: 20px;">Stay Updated</h2>
+                <p style="max-width: 600px; margin: 0 auto 30px; opacity: 0.9;">Subscribe to our newsletter for exclusive offers, events, and the latest updates from St. Jude SS- Katende.</p>
+                <form style="max-width: 500px; margin: 0 auto; display: flex;">
+                    <input type="email" placeholder="Your email address" style="flex: 1; padding: 15px; border: none; border-radius: 30px 0 0 30px; font-size: 1rem;">
+                    <button type="submit" style="background-color: var(--accent); color: var(--dark); border: none; padding: 0 25px; border-radius: 0 30px 30px 0; font-weight: 600; cursor: pointer;">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div class="page" id="about-page">
+        <section class="hero" style="height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('brain.jpeg'); background-size: cover; background-position: center;">
+            <div class="container" style="height: 100%; display: flex; align-items: center;">
+                <div class="hero-content">
+                    <h1>Our Philosophy</h1>
+                    <p>At St. Jude SS- Katende, we believe true hospitality is about anticipating needs before they're expressed.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" style="background-color: var(--white);">
+            <div class="container">
+                <h2 class="section-title">Our History</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>St. Jude SS- Katende Hotel was founded in 1985 by hospitality visionary Eleanor Whitmore, who dreamed of creating an urban retreat that combined the warmth of home with the sophistication of a luxury hotel.</p>
+                        <p>Starting with just 35 rooms in a restored historic building, the hotel quickly gained recognition for its impeccable service and attention to detail. By 1995, we had expanded to occupy the entire block, adding our award-winning restaurant and rooftop pool.</p>
+                        <p>The early 2000s saw the addition of our spa facilities and conference center, making St. Jude SS- Katende a destination for both leisure and business travelers. Our most recent renovation in 2019 saw all rooms and public spaces completely redesigned to blend classic elegance with modern comforts.</p>
+                        <div style="margin-top: 40px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                <div style="width: 100px; height: 100px; background-color: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 20px;">
+                                    <i class="fas fa-trophy fa-2x" style="color: var(--primary);"></i>
+                                </div>
+                                <div>
+                                    <h3>Recognized Excellence</h3>
+                                    <p>Winner of the Hospitality Excellence Award for 10 consecutive years</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                <div style="width: 100px; height: 100px; background-color: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 20px;">
+                                    <i class="fas fa-leaf fa-2x" style="color: var(--primary);"></i>
+                                </div>
+                                <div>
+                                    <h3>Sustainable Education</h3>
+                                    <p>Accredited leading education institution</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-img" style="max-width: 500px;">
+                        <img src="aerial oblique.JPG" alt="Original Hotel Building">
+                        <p style="text-align: center; margin-top: 10px; font-style: italic;">The original St. Jude SS- Katende building, 1985</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" style="background-color: var(--light);">
+            <div class="container">
+                <h2 class="section-title text-center">Our Team</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 50px;">Meet the passionate individuals who make St. Jude SS- Katende Hotel truly special. With an average tenure of 12 years, our team brings unparalleled expertise and dedication to every guest interaction.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div style="background-color: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); text-align: center;">
+                        <div style="height: 300px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1889&q=80" alt="General Manager" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 20px;">
+                            <h3 style="margin-bottom: 5px;">Mr. Jude Katende</h3>
+                            <p style="color: var(--primary); margin-bottom: 15px;">Director</p>
+                            <p>With 25 years in education service experience, Dr. Jude ensures every aspect of your stay meets our exacting standards.</p>
+                            <div style="margin-top: 15px;">
+                                <a href="#" style="color: var(--primary);"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); text-align: center;">
+                        <div style="height: 300px; overflow: hidden;">
+                            <img src="four.jpg" alt="Head Chef" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 20px;">
+                            <h3 style="margin-bottom: 5px;">Mr. Ssebandeke Stanley</h3>
+                            <p style="color: var(--primary); margin-bottom: 15px;">Head Teacher</p>
+                            <p>A highly intellectual officer who brings exceptional education expertise to our school with a focus customer satisfaction through excellence.</p>
+                            <div style="margin-top: 15px;">
+                                <a href="#" style="color: var(--primary);"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); text-align: center;">
+                        <div style="height: 300px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Head of Guest Services" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 20px;">
+                            <h3 style="margin-bottom: 5px;">Mr. Wamala Ronald</h3>
+                            <p style="color: var(--primary); margin-bottom: 15px;">Director of Studies</p>
+                            <p>Mr. Wamala and his team anticipate your every need to create seamless, outstanding educational services from arrival to departure.</p>
+                            <div style="margin-top: 15px;">
+                                <a href="#" style="color: var(--primary);"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Academics Page -->
+    <div class="page" id="rooms-page">
+        <section class="hero" style="height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('books.jpeg'); background-size: cover; background-position: center;">
+            <div class="container" style="height: 100%; display: flex; align-items: center;">
+                <div class="hero-content">
+                    <h1>Academics</h1>
+                    <p>Our academics is student and skill development centred catering all-round needs for students..</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="rooms" style="padding: 60px 0;">
+            <div class="container">
+                <h2 class="section-title text-center">Academics Departments</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 50px;">All departments in the school are under the Academics as students learn, discover or grow their talents and knowledge form school.</p>
+                
+                <div style="margin-bottom: 80px;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 30px; color: var(--dark);">Subject Departments</h3>
+                    <div class="rooms-grid">
+                        <div class="room-card">
+                            <div class="room-img">
+                                <img src="Mad Science Party Items on Amazon_com - Clever Pink Pirate.jpeg" alt="">
+                            </div>
+                            <div class="room-info">
+                                <h3>Sciences Department</h3>
+                                <p>Our Sciences department has one-of-a0kind staff that is dedicated to instilling scientific priciples, values and knowledge into the students.</p>
+                                <ul style="margin-bottom: 15px;">
+                                    <li><i class="fas fa-bed"></i> Mathematics</li>
+                                    <li><i class="fas fa-wifi"></i> Physics</li>
+                                    <li><i class="fas fa-tv"></i> Chemistry</li>
+                                    <li><i class="fas fa-tv"></i> Biology</li>
+                                                                     
+                                </ul>
+                                <div class="room-price">
+                                    <div class="price"> <span></span></div>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-card">
+                            <div class="room-img">
+                                <img src="Raising Children For Greatness.jpeg" alt="Deluxe Room">
+                            </div>
+                            <div class="room-info">
+                                <h3>Arts Department</h3>
+                                <p>Well experinced intellectuals staff this department ensuring sthudents get enough competences as regards to social and personal affairs in communities.</p>
+                                <ul style="margin-bottom: 15px;">
+                                    <li><i class="fas fa-bed"></i> History</li>
+                                    <li><i class="fas fa-coffee"></i> Geography</li>
+                                    <li><i class="fas fa-tv"></i> Christian Religous Education</li>
+                                    <li><i class="fas fa-tv"></i> Ismamic Religious Education</li>
+                                </ul>
+                                <div class="room-price">
+                                    <div class="price"><span></span></div>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 80px;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 30px; color: var(--dark);">Subject Departments</h3>
+                    <div class="rooms-grid">
+                        <div class="room-card">
+                            <div class="room-img">
+                                <img src="Egg-cellent Easter Crafts_ How to Make Clay Egg Nests with Kids_.jpeg" alt="Executive Suite">
+                            </div>
+                            <div class="room-info">
+                                <h3>Languages Department</h3>
+                                <p>Highly committed personnel staff this department ready to ensure that the student knows how to communicate in more than one language.</p>
+                                <ul style="margin-bottom: 15px;">
+                                    <li><i class="fas fa-book"></i> English Language</li>
+                                    <li><i class="fas fa-book"></i> Kiswahili</li>
+                                    <li><i class="fas fa-book"></i> Luganda</li>
+                                </ul>
+                                <div class="room-price">
+                                    <div class="price"><span></span></div>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-card">
+                            <div class="room-img">
+                                <img src="Carrot Cake Cupcakes [40 Minutes] - Chasety.jpeg" alt="Presidential Suite">
+                            </div>
+                            <div class="room-info">
+                                <h3>Vocational Department</h3>
+                                <p>The school owns one of the most experinced vocational subject teachers ready to uplift and increase skilling among our learners.</p>
+                                <ul style="margin-bottom: 15px;">
+                                    <li><i class="fas fa-house"></i> ICT</li>
+                                    <li><i class="fas fa-house"></i> Principles and Practises of Agriculture</li>
+                                    <li><i class="fas fa-house"></i> Physical Education</li>
+                                </ul>
+                                <div class="room-price">
+                                    <div class="price"> <span></span></div>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 30px; color: var(--dark);">Special Rooms</h3>
+                    <div class="rooms-grid">
+                        <div class="room-card">
+                            <div class="room-img">
+                                <img src="https://images.unsplash.com/photo-1539667468225-eebb66305309?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1911&q=80" alt="Accessible Room">
+                            </div>
+                            <div class="room-info">
+                                <h3>Computer Lab</h3>
+                                <p>Designed for comfort and convenience with wider doorways, roll-in showers, and other ADA-compliant features.</p>
+                                <ul style="margin-bottom: 15px;">
+                                    <li><i class="fas fa-computer"></i> Well Stocked</li>
+                                    <li><i class="fas fa-computer"></i> Up-to-date machines</li>
+                                    <li><i class="fas fa-computer"></i> All in good condition</li>
+                                </ul>
+                                <div class="room-price">
+                                    <div class="price"><span></span></div>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-card">
+                            <div class="room-img">
+                                <img src="https://images.unsplash.com/photo-1566663577372-fb6db0a69a66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2013&q=80" alt="Connecting Rooms">
+                            </div>
+                            <div class="room-info">
+                                <h3>Spacious library</h3>
+                                <p>A one of a kind library that offers students with all necessary books rewuired for their academic success.</p>
+                                <ul style="margin-bottom: 15px;">
+                                    <li><i class="fas fa-book"></i> Scinces Books</li>
+                                    <li><i class="fas fa-book"></i> Arts Books</li>
+                                    <li><i class="fas fa-book"></i> Complimenatary Issues</li>
+                                </ul>
+                                <div class="room-price">
+                                    <div class="price"> <span></span></div>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section style="background-color: var(--primary); color: var(--white); padding: 60px 0;">
+            <div class="container">
+                <div style="display: flex; align-items: center; gap: 40px;">
+                    <div style="flex: 1;">
+                        <h2 style="font-size: 2rem; margin-bottom: 20px;">School Amenities</h2>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Complimentary high-speed WiFi</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Premium DStv subscription for students and staff</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Football playground</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Boys' and Girls' dormitories</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Netball and volleyball courts</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>School Sickbay</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Stand-by Generator</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-shield-alt" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Ample parking space for parents</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1;">
+                        <h2 style="font-size: 2rem; margin-bottom: 20px;">School Services</h2>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-business-time" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Conducive Environment</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-business-time" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Qualified Teachers</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-business-time" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Full-service sickbay</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-business-time" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>24-hour Security</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-business-time" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span> Parking available</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fas fa-business-time" style="margin-right: 15px; font-size: 1.2rem;"></i>
+                                <span>Education tours</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="page" id="contact-page">
+        <section class="hero" style="height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Smiling\ call\ Center\ working.jpeg'); background-size: cover; background-position: center;">
+            <div class="container" style="height: 100%; display: flex; align-items: center;">
+                <div class="hero-content">
+                    <h1>Get In Touch</h1>
+                    <p>Our team is available to assist with admissions and answer any questions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" style="padding: 80px 0;">
+            <div class="container">
+                <h2 class="section-title text-center">Contact Us</h2>
+                <p class="text-center" style="max-width: 700px; margin: 0 auto 50px;">Whether you have questions about your stay, want to book a special event, or need assistance with an existing reservation, we're here to help.</p>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="info-box">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-text">
+                                <h3>Address</h3>
+                                <p>2357 Ntinda K'la<br>Kampala, UG</p>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="info-text">
+                                <h3>Phone</h3>
+                                <p>Reach ojut on: (+256) 756- 727 756<br>Main: (+256) 756-727 756<br>Fax: (+256) 111-345 874</p>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-envelope"></i>
+                            <div class="info-text">
+                                <h3>Email</h3>
+                                <p>admissions@stjudesskatende.com<br>info@stjudesskatende.com</p>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-clock"></i>
+                            <div class="info-text">
+                                <h3>Hours</h3>
+                                <p>Front Desk: 24 hours<br>Concierge: 06:00 AM - 06:00 PM<br>Admissions: 08:00 AM - 04:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--dark);">Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject" class="form-control" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="reservation"> Admissions Inquiry</option>
+                                    <option value="event"> Booking</option>
+                                    <option value="feedback"> Feedback</option>
+                                    <option value="general"> General Question</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="height: 500px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.1398358235655!2d-122.4194!3d37.7749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1629780000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>St. Jude Secondary School - Katende</h3>
+                    <p>Experience unparalleled service delivery at our campus in the out skirts os the city.</p>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="rooms">Admissions</a></li>
+                        <li><a href="#">Examinations</a></li>
+                        <li><a href="#">School Events</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 36485 Ntinda, Kampala, UG</p>
+                    <p><i class="fas fa-phone-alt" style="margin-right: 10px;"></i> (+256) 756-727 756</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@stjudesskatende.com</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+                    <form style="margin-top: 15px;">
+                        <input type="email" placeholder="Your email" style="width: 100%; padding: 10px; border: none; border-radius: 4px; margin-bottom: 10px;">
+                        <button type="submit" style="background-color: var(--accent); color: var(--dark); border: none; padding: 10px 15px; border-radius: 4px; font-weight: 600; cursor: pointer;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 St. Jude Secondary School - Katende. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Page Navigation
+        const navLinksAll = document.querySelectorAll('.nav-link, [data-page]');
+        const pages = document.querySelectorAll('.page');
+
+        navLinksAll.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                
+                if (link.classList.contains('nav-link')) {
+                    link.classList.add('active');
+                }
+                
+                // Show the selected page
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                if (pageId === 'home') {
+                    document.getElementById('home').classList.add('active');
+                } else if (pageId === 'about') {
+                    document.getElementById('about-page').classList.add('active');
+                } else if (pageId === 'rooms') {
+                    document.getElementById('rooms-page').classList.add('active');
+                } else if (pageId === 'contact') {
+                    document.getElementById('contact-page').classList.add('active');
+                }
+                
+                // Close mobile menu if open
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Testimonial Slider
+        document.addEventListener('DOMContentLoaded', function() {
+            // In a real implementation, you would initialize a slider here
+            // For simplicity, we'll just display testimonials in a grid
+        });
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message. We will get back to you shortly!');
+                this.reset();
+            });
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('header-scroll');
+            } else {
+                header.classList.remove('header-scroll');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>St. Jude's Secondary School - Katende</title>
+  <link rel="stylesheet" href="check.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo" data-page="home"><i class="fas fa-graduation-cap"></i> St. Jude's SS Katende</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+          <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+          <li><a href="#" class="nav-link" data-page="academics">Academics</a></li>
+          <li><a href="#" class="nav-link" data-page="admissions">Admissions & News</a></li>
+          <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home -->
+  <div class="page active" id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Empowering Students for a Brighter Future</h1>
+          <p>Welcome to St. Jude's Secondary School - Katende, where academic excellence meets character development.</p>
+          <a href="#" class="btn btn-primary" data-page="about">Learn More</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- About Page -->
+  <div class="page" id="about">
+    <section class="about">
+      <div class="container">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+          <div class="about-img">
+            <img src="school-building.jpg" alt="School building">
+          </div>
+          <div class="about-text">
+            <h3>Our Story</h3>
+            <p>Founded to nurture both intellect and character, St. Jude's Secondary School - Katende is dedicated to providing holistic education to Ugandan learners.</p>
+            <div class="features">
+              <div class="feature"><i class="fas fa-book"></i><span>Quality Education</span></div>
+              <div class="feature"><i class="fas fa-users"></i><span>Dedicated Staff</span></div>
+              <div class="feature"><i class="fas fa-chalkboard-teacher"></i><span>Modern Learning</span></div>
+              <div class="feature"><i class="fas fa-futbol"></i><span>Sports & Co-curriculars</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Academics Page -->
+  <div class="page" id="academics">
+    <section>
+      <div class="container">
+        <h2 class="section-title">Academics</h2>
+        <div class="academics-grid">
+          <div class="academic-card">
+            <h3>Sciences</h3>
+            <p>Biology, Chemistry, Physics, Mathematics, ICT.</p>
+          </div>
+          <div class="academic-card">
+            <h3>Arts</h3>
+            <p>History, Geography, CRE, Literature, Languages.</p>
+          </div>
+          <div class="academic-card">
+            <h3>Technical</h3>
+            <p>Entrepreneurship, Agriculture, Computer Studies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Admissions & News Page -->
+  <div class="page" id="admissions">
+    <section>
+      <div class="container">
+        <h2 class="section-title">Admissions & News</h2>
+        <p style="text-align:center; max-width:700px; margin:0 auto 30px;">
+          We welcome new students each year. Stay updated with our latest school events and announcements.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contact Page -->
+  <div class="page" id="contact">
+    <section>
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <p style="text-align:center;">St. Jude’s Secondary School - Katende<br>Katende, Uganda</p>
+        <p style="text-align:center;"><i class="fas fa-phone"></i> +256 700 123 456 | <i class="fas fa-envelope"></i> info@stjudeskatende.ac.ug</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h3>St. Jude's SS Katende</h3>
+          <p>Shaping future leaders through education and discipline.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#" data-page="home">Home</a></li>
+            <li><a href="#" data-page="about">About</a></li>
+            <li><a href="#" data-page="academics">Academics</a></li>
+            <li><a href="#" data-page="admissions">Admissions & News</a></li>
+            <li><a href="#" data-page="contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 St. Jude’s Secondary School - Katende. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const navLinksAll = document.querySelectorAll('.nav-link, [data-page]');
+    const pages = document.querySelectorAll('.page');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinksAll.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const pageId = link.getAttribute('data-page');
+
+        document.querySelectorAll('.nav-link').forEach(navLink => {
+          navLink.classList.remove('active');
+        });
+        if (link.classList.contains('nav-link')) {
+          link.classList.add('active');
+        }
+
+        pages.forEach(page => page.classList.remove('active'));
+        if (pageId) document.getElementById(pageId).classList.add('active');
+
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
